@@ -1,0 +1,289 @@
+/* Structure commune : imprimerie, secrétariat, boutique et Bord virtuel. */
+:root {
+  --navy2: #102e4c;
+  --cyan: #2496cc;
+  --pink: #d72b72;
+  --ink: #172b44;
+  --muted: #667991;
+  --line: #e7ebf2;
+  --shadow: 0 18px 55px rgba(11, 37, 71, 0.09);
+}
+html {
+  scroll-padding-top: 100px;
+}
+body {
+  font-family: Inter, "Segoe UI", ui-sans-serif, system-ui, Arial, sans-serif;
+  line-height: 1.6;
+}
+.container {
+  width: min(1250px, calc(100% - 84px));
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 3px solid #38a6eb;
+  outline-offset: 4px;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+svg {
+  display: block;
+}
+
+/* En-tête et navigation */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 25px rgba(5, 28, 57, 0.045);
+}
+.navwrap {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+.brand-name {
+  display: block;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: -1.5px;
+  font-weight: 950;
+}
+.brand-name b {
+  color: var(--blue);
+}
+.brand-name em {
+  font-style: normal;
+  color: var(--wine);
+}
+.brand-tag {
+  display: block;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.52px;
+  color: #78889b;
+  margin-top: 6px;
+}
+.navlinks {
+  display: flex;
+  gap: clamp(18px, 2.3vw, 35px);
+  align-items: center;
+  margin-left: auto;
+}
+.navlinks a {
+  font-weight: 760;
+  font-size: 13px;
+  white-space: nowrap;
+  position: relative;
+  padding: 9px 0;
+  transition: color 0.18s;
+}
+.navlinks a:hover,
+.navlinks .current {
+  color: var(--wine);
+}
+.navlinks .current:after {
+  content: "";
+  height: 3px;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--wine);
+  border-radius: 8px;
+}
+
+/* Boutons */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 12px;
+  padding: 14px 21px;
+  min-height: 47px;
+  font-size: 13px;
+  font-weight: 830;
+  border: 1px solid transparent;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    background 0.18s;
+  white-space: nowrap;
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.btn-wine {
+  color: white;
+  background: linear-gradient(115deg, var(--wine), #c51a64);
+  box-shadow: 0 10px 23px rgba(155, 23, 72, 0.19);
+}
+.btn-white {
+  background: #fff;
+  color: var(--wine);
+}
+.btn-outline {
+  color: white;
+  background: rgba(255, 255, 255, 0.095);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.menu-button {
+  display: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  width: 45px;
+  height: 45px;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+}
+.menu-button svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.hero {
+  color: #fff;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Introduction et titres de section */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(
+      ellipse 48% 82% at 6% 100%,
+      rgba(155, 23, 72, 0.2),
+      transparent
+    ),
+    radial-gradient(
+      ellipse 46% 100% at 98% 3%,
+      rgba(19, 107, 155, 0.29),
+      transparent
+    ),
+    linear-gradient(115deg, #071a32 0%, #112d4c 66%, #0a2341 100%);
+}
+.eyebrow {
+  margin: 0 0 15px;
+  font-size: 10px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  font-weight: 880;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #b9dcef;
+}
+.eyebrow:before {
+  content: "";
+  width: 26px;
+  height: 3px;
+  border-radius: 8px;
+  background: var(--pink);
+}
+.hero h1 span {
+  color: #f24993;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.hero-benefits span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.hero-benefits svg {
+  width: 15px;
+  height: 15px;
+  stroke: #ff6da5;
+  stroke-width: 2.6;
+  fill: none;
+}
+.small-title {
+  color: var(--wine);
+  font-size: 11px;
+  letter-spacing: 1.9px;
+  text-transform: uppercase;
+  font-weight: 900;
+  display: inline-flex;
+  gap: 11px;
+  align-items: center;
+  margin-bottom: 11px;
+}
+.small-title::before {
+  content: "";
+  width: 24px;
+  height: 3px;
+  background: var(--wine);
+  border-radius: 3px;
+}
+h2 {
+  margin: 0;
+  font-size: clamp(31px, 3.4vw, 45px);
+  font-weight: 910;
+  letter-spacing: -1.8px;
+  line-height: 1.18;
+}
+h2 span {
+  color: var(--blue);
+}
+.section-center .small-title::before,
+.section-center .small-title::after {
+  content: "";
+  height: 2px;
+  width: 24px;
+  background: var(--wine);
+}
+.section-center .small-title {
+  justify-content: center;
+}
+
+/* Pied de page */
+.footer {
+  background: var(--navy);
+  color: #a9bfd4;
+  padding: 27px 0;
+}
+.footer strong {
+  color: white;
+}
+.footer a:hover {
+  color: white;
+}

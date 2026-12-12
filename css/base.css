@@ -1,0 +1,56 @@
+/* Ordre de chargement dans les <head> (sans compilation) :
+   1. base.css : règles globales et couleurs partagées.
+   2. services.css : Bord virtuel, boutique, imprimerie et secrétariat.
+      prestations.css complète les trois dernières pages.
+   3. Feuille propre à la page si nécessaire, puis site-effects.css pour les animations.
+   Les adaptations mobiles se trouvent dans la feuille du composant concerné.
+   loader.css est autonome. */
+:root {
+  --navy: #071a32;
+  --white: #fff;
+  --blue: #136b9b;
+  --wine: #9b1748;
+  --pale: #f6f8fc;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.container {
+  margin-inline: auto;
+}
+.icon-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Respecter les préférences de mouvement, y compris pour les transitions de page. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
